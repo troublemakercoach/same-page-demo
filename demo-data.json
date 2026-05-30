@@ -1,0 +1,53 @@
+{
+  "project": "Northstar LNG Train 3",
+  "module": "Module 6 — Process Area",
+  "superintendent": "R. Mackenzie",
+
+  "before": {
+    "label": "Previous Shift — Mon 25 May 2026",
+    "drivers": {
+      "engagement": { "value": "N", "note": "Piping crew not engaged before smoko" },
+      "full_kit":   { "value": "N", "note": "Piping Crew 3 started without materials staged — root cause of today's constraint" },
+      "handoffs":   { "value": "Y", "note": "Shift handoff completed" },
+      "constraint": { "value": "N", "note": "No constraint identified — gap at Butt 12 not escalated at close of shift" }
+    },
+    "top3": [
+      { "task": "Butt 12 structural bolt torque", "done": false, "pct": 88 },
+      { "task": "P-201 insulation wrap Zone A",   "done": true,  "pct": 100 },
+      { "task": "MCC-04 cable terminations",       "done": false, "pct": 50 }
+    ],
+    "health": "amber",
+    "notes": "Full Kit failure on Piping Crew 3 caused Butt 12 gap to carry into Tuesday."
+  },
+
+  "after": {
+    "label": "Current Shift — Tue 26 May 2026",
+    "constraint": {
+      "identified": true,
+      "task": "P-305 High-Pressure Spool Install — Butt 12 (Piping / PI-305-040)",
+      "chain": "Structural → Piping → QA → Mechanical → Electrical",
+      "root_cause": "Full Kit missed on Piping Crew 3 yesterday. Materials not staged. Gap not flagged at close of shift."
+    },
+    "drivers": {
+      "engagement": { "value": "—", "note": "To be confirmed before smoko" },
+      "full_kit":   { "value": "—", "note": "Check PI-305-040 before crane pick 07:30" },
+      "handoffs":   { "value": "—", "note": "Inbound from night shift — to confirm" },
+      "constraint": { "value": "Y", "note": "AI identified — COA locked in FLEX Brief" }
+    },
+    "top3": [
+      { "task": "P-305 spool crane pick & install — Butt 12", "done": false, "time": "07:30" },
+      { "task": "QA weld inspection P-305 — clear hold",      "done": false, "time": "11:30" },
+      { "task": "Structural Butt 12 final bolt torque",        "done": false, "time": "07:00" }
+    ],
+    "flex": {
+      "step1": "Close the P-305 spool gap at Butt 12 and release mechanical pump mount P-305A before end of shift. Observable: pump P-305A mounted and signed off by 17:00.",
+      "step2": "1. Crane delay past 09:00 — rigging pre-rig incomplete\n2. QA inspector not on site by 11:30\n3. Structural bolt torque not signed off by 07:00",
+      "step3": "Crane available 07:30, lifting study signed off. Crew 1 on site 06:00, 88% complete. QA Inspector confirmed 11:30. Piping Crews 3 & 4 ready.",
+      "step4": "1. Piping Crew 3 started without full kit 25 May — staged materials missing. Root cause of today's constraint.\n2. Butt 12 gap not flagged at Friday close. Escalate same day.\n3. QA hold clearance takes longer than planned — book 24hrs ahead.",
+      "step5": "06:00 Rigging pre-rig + Structural final torque\n07:00 Structural sign-off (gate before crane pick)\n07:30 Crane pick — P-305 spool to Butt 12\n11:00 Piping connect and weld\n11:30 QA weld inspection\n14:00 Mechanical pump mount P-305A\n15:00 Electrical loop check E-305",
+      "step6": "If crane delayed past 09:00 → shift P-305 pick to 14:00, move compressor lift to 27 May AM\nIf QA inspector delayed past 12:30 → notify superintendent by 11:00, reschedule weld inspection to 27 May AM"
+    },
+    "health": "green",
+    "notes": "Constraint identified and COA locked. FLEX Brief ready for morning meeting."
+  }
+}

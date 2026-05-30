@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A3 landscape; margin: 6mm 8mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; color: #1A1A1A; }
+
+  .hdr { display:flex; justify-content:space-between; align-items:flex-end;
+    padding-bottom:4px; border-bottom:3px solid #CC0000; margin-bottom:4px; }
+  .hdr-brand { font-size:6pt; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#CC0000; margin-bottom:1px; }
+  .hdr-title { font-size:17pt; font-weight:900; letter-spacing:-0.5px; line-height:1; }
+  .hdr-sub { font-size:7pt; color:#666; margin-top:1px; text-transform:uppercase; letter-spacing:0.5px; }
+  .hdr-right { text-align:right; font-size:7pt; color:#555; line-height:1.6; }
+  .hdr-right strong { color:#1A1A1A; }
+
+  .con { background:#CC0000; color:#fff; border-radius:3px;
+    padding:4px 7px; margin-bottom:4px; display:flex; gap:7px; align-items:flex-start; }
+  .con-badge { background:#fff; color:#CC0000; font-size:5.5pt; font-weight:900;
+    letter-spacing:2px; text-transform:uppercase; padding:2px 5px; border-radius:2px;
+    white-space:nowrap; margin-top:1px; flex-shrink:0; }
+  .con-lbl { font-size:5.5pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-bottom:1px; }
+  .con-task { font-size:10pt; font-weight:900; line-height:1.15; }
+  .con-why { font-size:6.5pt; opacity:0.85; margin-top:2px; line-height:1.35; }
+  .con-chain { font-size:6pt; opacity:0.7; margin-top:1px; font-style:italic; }
+
+  .mid { display:grid; grid-template-columns:2fr 1.5fr 1.5fr; gap:4px; margin-bottom:4px; }
+  .panel { border:1.5px solid #ddd; border-radius:3px; padding:4px 5px; }
+  .plbl { font-size:5.5pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#999; margin-bottom:2px; }
+  .obj-txt { font-size:8.5pt; font-weight:600; line-height:1.35; }
+
+  .drv-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+  .drv { border:1px solid #eee; border-radius:2px; padding:2px 3px; background:#fafafa; }
+  .drv-name { font-size:5.5pt; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#333; margin-bottom:1px; }
+  .drv-def { font-size:5pt; color:#999; line-height:1.25; margin-bottom:2px; }
+  .sc-row { display:flex; align-items:center; gap:3px; margin-bottom:1px; }
+  .sc-box { border:1.5px solid #bbb; border-radius:2px; width:24px; height:13px; display:inline-block; }
+  .sc-sl { font-size:5.5pt; color:#aaa; }
+  .yn-row { display:flex; gap:8px; }
+  .yn { display:flex; align-items:center; gap:2px; font-size:7pt; font-weight:700; color:#333; }
+
+  .t3-list { display:flex; flex-direction:column; gap:3px; }
+  .t3 { display:flex; gap:4px; align-items:flex-start; }
+  .t3-n { font-size:13pt; font-weight:900; color:#CC0000; line-height:1; width:9px; flex-shrink:0; }
+  .t3-task { font-size:7pt; font-weight:700; line-height:1.2; }
+  .t3-meta { font-size:6pt; color:#888; margin-top:0.5px; }
+
+  .sbar { display:flex; border:1px solid #ddd; border-radius:3px; overflow:hidden; margin-bottom:4px; }
+  .sb { flex:1; padding:3px 6px; border-right:1px solid #ddd; background:#f8f8f8; }
+  .sb:last-child { border-right:none; }
+  .sb .v { font-size:10pt; font-weight:700; color:#1A237E; }
+  .sb .l { font-size:5.5pt; color:#888; text-transform:uppercase; letter-spacing:0.5px; }
+
+  table { width:100%; border-collapse:collapse; }
+  thead th { background:#263238; color:#fff; font-size:7pt; font-weight:600;
+    padding:3px 3px; text-align:left; border-right:1px solid #37474F; }
+  thead th:last-child { border-right:none; }
+  thead th.c { text-align:center; }
+
+  .dh td { background:#263238; color:#fff; font-size:9pt; font-weight:700;
+    padding:4px 8px; border-top:2px solid #FFD600; }
+  .sh td { font-size:7pt; font-weight:700; padding:2px 8px; border-left:4px solid; }
+
+  /* ENGAGEMENT badge - prominent, easy to circle */
+  .eng { float:right; font-size:8pt; font-weight:700; color:#333;
+    background:#fffde7; border:1.5px solid #f9a825; padding:1px 8px; border-radius:3px; }
+
+  td { font-size:7pt; padding:2px 3px; vertical-align:middle; }
+  tbody tr { border-bottom:1px solid #eee; }
+  .alt { background:#f8f9fa; }
+
+  /* FULL KIT - square checkboxes */
+  .fk { text-align:center; padding:1px 4px !important; white-space:nowrap;
+    border-right:2px solid #ddd; }
+  .fk-yn { display:inline-flex; gap:5px; align-items:center; }
+  .fk-opt { display:flex; align-items:center; gap:2px; font-size:7pt; font-weight:700; line-height:1; }
+  .fk-y { color:#2E7D32; }
+  .fk-n { color:#CC0000; }
+  .fk-c { width:13px; height:13px; border:2px solid #999; border-radius:2px; flex-shrink:0; display:inline-block; background:#fff; }
+
+  .aid { font-family:monospace; font-size:6.5pt; white-space:nowrap; padding-left:12px !important; }
+  .tsk { text-align:center; }
+  .num { text-align:right; white-space:nowrap; }
+  .grn { color:#2E7D32; }
+  .blu { color:#1565C0; }
+  .dt  { white-space:nowrap; font-size:6.5pt; }
+  .pb { white-space:nowrap; }
+  .pb-wrap { display:flex; align-items:center; gap:3px; }
+  .pb-track { flex:0 0 44px; height:7px; background:#E0E0E0; border-radius:3px; overflow:hidden; }
+  .pb-fill { height:100%; border-radius:3px; }
+  .pb-pct { font-size:6pt; color:#555; min-width:22px; }
+
+  .crow { background:#fff5f5 !important; }
+  .cflag { font-size:5.5pt; font-weight:700; color:#CC0000; background:#ffebee;
+    padding:1px 3px; border-radius:2px; margin-left:2px; white-space:nowrap; }
+  .hflag { font-size:5.5pt; font-weight:700; color:#E65100; background:#fff3e0;
+    padding:1px 3px; border-radius:2px; margin-left:2px; white-space:nowrap; }
+
+  .ftr { margin-top:5px; border-top:1px solid #ddd; padding-top:4px;
+    display:flex; justify-content:space-between; align-items:center; }
+  .ftr-brand { font-size:6.5pt; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#CC0000; white-space:nowrap; }
+  .ftr-quote { font-size:7pt; font-style:italic; color:#555; line-height:1.45; text-align:center; flex:1; padding:0 10px; }
+  .ftr-quote strong { font-style:normal; font-weight:700; color:#1A1A1A; }
+  .ftr-url { font-size:6pt; color:#aaa; white-space:nowrap; text-align:right; }
+  .ftr-cta { white-space:nowrap; text-align:right; }
+  .cta-link { display:inline-block; background:#CC0000; color:#fff; font-size:7pt;
+    font-weight:800; letter-spacing:1px; text-transform:uppercase; text-decoration:none;
+    padding:4px 10px; border-radius:3px; margin-bottom:2px; }
+  .cta-sub { font-size:6pt; color:#aaa; text-align:right; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-brand">Construction Skool</div>
+    <div class="hdr-title">The Same Page</div>
+    <div class="hdr-sub">Daily Site Brief &nbsp;·&nbsp; SMP Package &nbsp;·&nbsp; Northstar LNG Train 3</div>
+  </div>
+  <div class="hdr-right">
+    <strong>Tuesday 26 May 2026</strong> &nbsp;·&nbsp; 06:00 Kickoff<br>
+    Module 6 — Process Area &nbsp;·&nbsp; 54 activities &nbsp;·&nbsp; 486h budget<br>
+    Superintendent: R. Mackenzie &nbsp;·&nbsp; Source: P6 XER Export 25 May 2026
+  </div>
+</div>
+
+<div class="con">
+  <div class="con-badge">⚠ Constraint</div>
+  <div>
+    <div class="con-lbl">AI-Identified · Manage this first · Everything else flows from here</div>
+    <div class="con-task">P-305 High-Pressure Spool Install — Butt 12 &nbsp;(Piping / PI-305-040)</div>
+    <div class="con-why">Structural gap at Butt 12 blocking spool placement since Friday. Mechanical cannot mount pump P-305A until spool is in and weld-inspected. Three downstream crews are waiting on this one task.</div>
+    <div class="con-chain">Constraint chain: Structural bolt torque → Piping spool install → QA weld inspection → Mechanical pump mount → Electrical loop check E-305</div>
+  </div>
+</div>
+
+<div class="mid">
+  <div class="panel">
+    <div class="plbl">Objective</div>
+    <div class="obj-txt">Close the P-305 spool gap at Butt 12 — complete weld inspection and release mechanical pump mount before end of shift. Everything else is secondary to this.</div>
+  </div>
+  <div class="panel">
+    <div class="plbl">Critical Drivers</div>
+    <div class="drv-grid">
+      <div class="drv">
+        <div class="drv-name">Engagement</div>
+        <div class="drv-def">Face-to-face with each crew before smoko. Not a clipboard — actual contact.</div>
+        <div class="sc-row"><div class="sc-box"></div><span class="sc-sl">&nbsp;/100</span></div>
+        <div class="yn-row"><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</div><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</div></div>
+      </div>
+      <div class="drv">
+        <div class="drv-name">Handoffs</div>
+        <div class="drv-def">Inbound and outbound. Received right. Passed on right. Tracked via Start / Finish.</div>
+        <div class="sc-row"><div class="sc-box"></div><span class="sc-sl">&nbsp;/100</span></div>
+        <div class="yn-row"><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</div><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</div></div>
+      </div>
+      <div class="drv">
+        <div class="drv-name">Constraint</div>
+        <div class="drv-def">Is the constraint being actively managed right now? Not monitored — managed.</div>
+        <div class="sc-row"><div class="sc-box"></div><span class="sc-sl">&nbsp;/100</span></div>
+        <div class="yn-row"><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</div><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</div></div>
+      </div>
+      <div class="drv">
+        <div class="drv-name">Full Kit</div>
+        <div class="drv-def">Materials, permits, access, people — all in place before the crew starts.</div>
+        <div class="sc-row"><div class="sc-box"></div><span class="sc-sl">&nbsp;/100</span></div>
+        <div class="yn-row"><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</div><div class="yn"><span style="width:11px;height:11px;border:1.5px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="plbl">Top 3 Today — Must Get Done</div>
+    <div class="t3-list">
+      <div class="t3"><div class="t3-n">1</div><div>
+        <div class="t3-task">P-305 spool crane pick &amp; install — Butt 12</div>
+        <div class="t3-meta">Rigging pre-rig 06:00 · Crane pick 07:30 · Piping connect by 11:00</div>
+      </div></div>
+      <div class="t3"><div class="t3-n">2</div><div>
+        <div class="t3-task">QA weld inspection P-305 — clear hold</div>
+        <div class="t3-meta">Inspector on site 11:30 · DMIR sign-off same day · releases mechanical</div>
+      </div></div>
+      <div class="t3"><div class="t3-n">3</div><div>
+        <div class="t3-task">Structural Butt 12 final bolt torque</div>
+        <div class="t3-meta">Crew 1 complete by 07:00 · sign-off before piping begins</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sbar">
+  <div class="sb"><div class="v">54</div><div class="l">Activities</div></div>
+  <div class="sb"><div class="v">486h</div><div class="l">Budget</div></div>
+  <div class="sb"><div class="v">52h</div><div class="l">Earned</div></div>
+  <div class="sb"><div class="v">55h</div><div class="l">Actual</div></div>
+  <div class="sb"><div class="v">6</div><div class="l">Disciplines</div></div>
+  <div class="sb"><div class="v">9</div><div class="l">Start Today</div></div>
+  <div class="sb"><div class="v">4</div><div class="l">Holds</div></div>
+  <div class="sb"><div class="v">1</div><div class="l">Constraint</div></div>
+</div>
+
+<table>
+  <thead><tr>
+    <th class="c" style="width:52px;background:#1a3a1a">Full Kit</th>
+    <th style="width:98px">Activity ID</th>
+    <th class="c" style="width:30px">Task</th>
+    <th>Activity Description</th>
+    <th class="c" style="width:42px">Budget</th>
+    <th class="c" style="width:42px">Earned</th>
+    <th class="c" style="width:42px">Actual</th>
+    <th style="width:62px">Start</th>
+    <th style="width:62px">Finish</th>
+    <th style="width:76px">% Complete</th>
+  </tr></thead>
+  <tbody>
+
+<tr class="dh"><td colspan="10">Structural <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">6 activities · 144h</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#37474F22;color:#37474F;border-left-color:#37474F">
+  Module 6 — Steelwork &nbsp;·&nbsp; Crew 1 &amp; 2 &nbsp;·&nbsp; 6 activities · 144h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #37474F">ST-N12-010</td><td class="tsk">010</td>
+  <td>Butt 12 final bolt torque &amp; sign-off — releases piping spool install</td>
+  <td class="num">16h</td><td class="num grn">14h</td><td class="num blu">15h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:88%;background:#FF9800"></div></div><span class="pb-pct">88%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #37474F">ST-C14-020</td><td class="tsk">020</td>
+  <td>Column C-14 base plate grouting — Zone B, Crew 2</td>
+  <td class="num">24h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #37474F">ST-GR-030</td><td class="tsk">030</td>
+  <td>Grating install — Module 6A walkways Sections 3–7</td>
+  <td class="num">32h</td><td class="num grn">16h</td><td class="num blu">18h</td>
+  <td class="dt">25 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:50%;background:#2196F3"></div></div><span class="pb-pct">50%</span></div></td>
+</tr>
+
+<tr class="dh"><td colspan="10">Piping <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">9 activities · 122h · 1 CONSTRAINT</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#C6282822;color:#C62828;border-left-color:#C62828">
+  Module 6 — Process Piping &nbsp;·&nbsp; Crews 3 &amp; 4 &nbsp;·&nbsp; 9 activities · 122h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr class="crow">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #CC0000">PI-305-040</td><td class="tsk">040</td>
+  <td>P-305 high-pressure spool install — Butt 12 <span class="cflag">⚠ CONSTRAINT</span></td>
+  <td class="num">24h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#f44336"></div></div><span class="pb-pct" style="color:#CC0000;font-weight:700">0%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #C62828">PI-201-050</td><td class="tsk">050</td>
+  <td>P-201 insulation wrap — Zone A, 40m run, Crew 3</td>
+  <td class="num">20h</td><td class="num grn">10h</td><td class="num blu">11h</td>
+  <td class="dt">25 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:50%;background:#2196F3"></div></div><span class="pb-pct">50%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #C62828">PI-118-060</td><td class="tsk">060</td>
+  <td>Flange torque P-118 line — Zone C, 18 flanges complete</td>
+  <td class="num">16h</td><td class="num grn">16h</td><td class="num blu">14h</td>
+  <td class="dt">25 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:100%;background:#4CAF50"></div></div><span class="pb-pct" style="color:#2E7D32;font-weight:700">100%</span></div></td>
+</tr>
+
+<tr class="dh"><td colspan="10">Mechanical <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">8 activities · 96h · 1 HOLD</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#1565C022;color:#1565C0;border-left-color:#1565C0">
+  Module 6 — Rotating &amp; Static Equipment &nbsp;·&nbsp; Crew 5 &nbsp;·&nbsp; 8 activities · 96h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #1565C0">ME-305A-010</td><td class="tsk">010</td>
+  <td>Pump P-305A mount &amp; alignment <span class="hflag">⚠ HOLD — awaiting PI-305-040</span></td>
+  <td class="num">16h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #1565C0">ME-C02-020</td><td class="tsk">020</td>
+  <td>Compressor C-02 shaft alignment check &amp; sign-off — Zone B</td>
+  <td class="num">24h</td><td class="num grn">8h</td><td class="num blu">9h</td>
+  <td class="dt">25 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:33%;background:#2196F3"></div></div><span class="pb-pct">33%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #1565C0">ME-V07-030</td><td class="tsk">030</td>
+  <td>Vessel V-07 nozzle orientation final check — Module 6 north end</td>
+  <td class="num">8h</td><td class="num grn">6h</td><td class="num blu">6h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:75%;background:#FF9800"></div></div><span class="pb-pct">75%</span></div></td>
+</tr>
+
+<tr class="dh"><td colspan="10">Rigging &amp; Crane <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">5 activities · 48h · 2 lifts</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#2E7D3222;color:#2E7D32;border-left-color:#2E7D32">
+  Module 6 — Lifts &amp; Rigging &nbsp;·&nbsp; Rigging Crew + Crane Op &nbsp;·&nbsp; 5 activities · 48h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #2E7D32">RG-305-010</td><td class="tsk">010</td>
+  <td>07:30 crane pick — P-305 spool to Butt 12 <span class="cflag">⚠ CONSTRAINT LIFT</span></td>
+  <td class="num">8h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #2E7D32">RG-C02-020</td><td class="tsk">020</td>
+  <td>14:00 crane pick — Compressor C-02 skid relocation to final position</td>
+  <td class="num">8h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #2E7D32">RG-LS-030</td><td class="tsk">030</td>
+  <td>Lifting study review &amp; sign-off — both picks confirmed, dogger certs checked</td>
+  <td class="num">4h</td><td class="num grn">4h</td><td class="num blu">4h</td>
+  <td class="dt">25 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:100%;background:#4CAF50"></div></div><span class="pb-pct" style="color:#2E7D32;font-weight:700">100%</span></div></td>
+</tr>
+
+<tr class="dh"><td colspan="10">Electrical <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">7 activities · 88h · 1 HOLD</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#E6510022;color:#E65100;border-left-color:#E65100">
+  Module 6 — Electrical &amp; Instrumentation &nbsp;·&nbsp; E&amp;I Crew &nbsp;·&nbsp; 7 activities · 88h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #E65100">EL-MCC04-010</td><td class="tsk">010</td>
+  <td>MCC-04 cable terminations — Module 3A, Cables 1–24</td>
+  <td class="num">24h</td><td class="num grn">12h</td><td class="num blu">14h</td>
+  <td class="dt">25 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:50%;background:#2196F3"></div></div><span class="pb-pct">50%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #E65100">EL-LC305-020</td><td class="tsk">020</td>
+  <td>Loop check E-305 <span class="hflag">⚠ HOLD — awaiting PI-305-040 clearance</span></td>
+  <td class="num">16h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #E65100">EL-JB12-030</td><td class="tsk">030</td>
+  <td>Junction box JB-12 installation &amp; glanding — Zone B</td>
+  <td class="num">8h</td><td class="num grn">4h</td><td class="num blu">5h</td>
+  <td class="dt">26 May 26</td><td class="dt">27 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:50%;background:#2196F3"></div></div><span class="pb-pct">50%</span></div></td>
+</tr>
+
+<tr class="dh"><td colspan="10">QA / Inspection <span style="float:right;font-weight:400;font-size:7pt;opacity:0.8">6 activities · 48h · 3 open DMIRs · 1 HOLD</span></td></tr>
+<tr class="sh"><td colspan="10" style="background:#4A148C22;color:#4A148C;border-left-color:#4A148C">
+  Module 6 — Quality &amp; Inspection &nbsp;·&nbsp; QA Inspector &nbsp;·&nbsp; 6 activities · 48h
+  <span class="eng">Engaged before smoko? &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;Y</span> &nbsp; <span style="display:inline-flex;align-items:center;gap:2px"><span style="width:12px;height:12px;border:2px solid #999;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle"></span>&nbsp;N</span></span>
+</td></tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #4A148C">QA-305-010</td><td class="tsk">010</td>
+  <td>Weld inspection P-305 spool line <span class="hflag">⚠ HOLD — pending crane pick completion</span></td>
+  <td class="num">8h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+<tr class="alt">
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #4A148C">QA-PT18-020</td><td class="tsk">020</td>
+  <td>Pressure test PT-18 — Module 2, target clearance by 15:00</td>
+  <td class="num">8h</td><td class="num grn">4h</td><td class="num blu">4h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:50%;background:#2196F3"></div></div><span class="pb-pct">50%</span></div></td>
+</tr>
+<tr>
+  <td class="fk"><div class="fk-yn"><div class="fk-opt fk-y"><span class="fk-c"></span>Y</div><div class="fk-opt fk-n"><span class="fk-c"></span>N</div></div></td>
+  <td class="aid" style="border-left:3px solid #4A148C">QA-DMIR-030</td><td class="tsk">030</td>
+  <td>DMIR closeout — items 0441, 0442, 0447 — all three to close today</td>
+  <td class="num">8h</td><td class="num grn">0h</td><td class="num blu">0h</td>
+  <td class="dt">26 May 26</td><td class="dt">26 May 26</td>
+  <td class="pb"><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:0%;background:#FF9800"></div></div><span class="pb-pct">0%</span></div></td>
+</tr>
+
+  </tbody>
+</table>
+
+<div class="ftr">
+  <div class="ftr-brand">Construction Skool</div>
+  <div class="ftr-quote">
+    "If you could get all the people in an organisation rowing in the same direction, you could dominate any industry, in any market, against any competition, at any time."
+    &nbsp;—&nbsp;<strong>Patrick Lencioni</strong>
+  </div>
+  <div class="ftr-cta">
+    <a class="cta-link" href="https://www.skool.com/scrum">Join Construction Skool →</a>
+    <div class="cta-sub">skool.com/scrum</div>
+  </div>
+</div>
+
+</body>
+</html>
